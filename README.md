@@ -35,5 +35,6 @@ curl -sSL [https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-pane
 ---
 
 ## 📺 آموزش ویدیویی
-آموزش کامل، نحوه استفاده و نکات امنیتی این اسکریپت در کانال یوتیوب Nimatondar*:
-👉 ورود به کانال یوتیوب
+آموزش کامل، نحوه استفاده و نکات امنیتی این اسکریپت در کانال یوتیوبNimatondar*:
+
+[👉 ورود به کانال یوتیوب](https://www.youtube.com/@nimatondar)
