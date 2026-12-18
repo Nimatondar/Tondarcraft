@@ -6,6 +6,10 @@
 
 ---
 
+
+<img width="618" height="393" alt="image" src="https://github.com/user-attachments/assets/fc67917c-3d51-4da1-9210-2f2a0aed7b15" />
+
+
 ## ✨ امکانات
 - **نصب خودکار آخرین نسخه PaperMC** به همراه Java 21
 - **فعال‌سازی خودکار حالت تی‌لانچر (کرکی)** (`online-mode=false`)
