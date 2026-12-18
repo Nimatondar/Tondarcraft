@@ -25,6 +25,7 @@ show_banner() {
 EOF
     echo -e "${NC}"
     echo -e "${PURPLE}          YouTube: youtube.com/@nimatondar${NC}"
+    echo -e "${YELLOW}                  Version: v1.0.0${NC}"
     echo -e "${CYAN}========================================================================${NC}"
 }
 
@@ -108,9 +109,7 @@ EOF
 
     cat <<EOF > start.sh
 #!/bin/bash
-java -Xms${RAM_GB}G -Xmx${RAM_G
-
-B}G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -jar server.jar --nogui
+java -Xms${RAM_GB}G -Xmx${RAM_GB}G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -jar server.jar --nogui
 EOF
     chmod +x start.sh
 
@@ -201,9 +200,7 @@ while true; do
     read -p "Select an option: " choice
 
     case $choice in
-        1)
-
-install_server ;;
+        1) install_server ;;
         2) plugins_menu ;;
         3) sudo journalctl -u $SERVICE_NAME -f ;;
         4) sudo systemctl restart $SERVICE_NAME && echo -e "${GREEN}>> Server restarted.${NC}" && sleep 2 ;;
