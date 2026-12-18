@@ -26,7 +26,7 @@
 توی ترمینال اوبونتو، این دستور رو کپی و اجرا کن:
 
 ```bash
-curl -sSL (https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-panel.sh) -o mc-panel.sh && chmod +x mc-panel.sh && ./mc-panel.sh
+curl -sSL https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-panel.sh -o mc-panel.sh && chmod +x mc-panel.sh && ./mc-panel.sh
 ```
 
 ### 🔄 باز کردن دوباره پنل
