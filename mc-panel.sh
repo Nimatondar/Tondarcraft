@@ -4,7 +4,7 @@ SERVER_DIR="$HOME/mc-server"
 PLUGINS_DIR="$SERVER_DIR/plugins"
 SERVICE_NAME="minecraft"
 
-# رنگ‌ها
+# Colors
 GREEN='\033[0;32m'
 CYAN='\033[0;36m'
 YELLOW='\033[1;33m'
@@ -12,7 +12,7 @@ RED='\033[0;31m'
 PURPLE='\033[0;35m'
 NC='\033[0m'
 
-# بنر اختصاصی Tondarcraft
+# Tondarcraft ASCII Banner
 show_banner() {
     clear
     echo -e "${CYAN}"
@@ -28,15 +28,15 @@ EOF
     echo -e "${CYAN}========================================================================${NC}"
 }
 
-# تابع کمکی: نصب/تبدیل به PaperMC فقط در صورت نیاز
+# Helper: Ensure PaperMC is installed only when needed
 ensure_paper() {
     if [ ! -d "$SERVER_DIR" ]; then
-        echo -e "${RED}>> اول باید از گزینه 1 سرور ماینکرفت رو نصب کنی!${NC}"
+        echo -e "${RED}>> Please install the Minecraft server first (Option 1)!${NC}"
         return 1
     fi
 
     if [ ! -f "$SERVER_DIR/.is_paper" ]; then
-        echo -e "${YELLOW}>> سرور فعلی Paper نیست. در حال تبدیل خودکار به PaperMC...${NC}"
+        echo -e "${YELLOW}>> Current server is not PaperMC. Converting automatically...${NC}"
         sudo systemctl stop $SERVICE_NAME 2>/dev/null || true
         rm -f "$SERVER_DIR/server.jar"
 
@@ -48,16 +48,16 @@ ensure_paper() {
         curl -sL -o "$SERVER_DIR/server.jar" "$DOWNLOAD_URL"
         touch "$SERVER_DIR/.is_paper"
         mkdir -p "$PLUGINS_DIR"
-        echo -e "${GREEN}>> PaperMC نسخه ${LATEST_VERSION} با موفقیت جایگزین شد!${NC}"
+        echo -e "${GREEN}>> PaperMC ${LATEST_VERSION} installed successfully!${NC}"
     fi
     return 0
 }
 
-# تابع کمکی: دانلود آخرین نسخه پلاگین از Modrinth
+# Helper: Download latest plugin from Modrinth API
 install_modrinth_plugin() {
     local slug="$1"
     local display_name="$2"
-    echo -e "${CYAN}>> در حال دانلود ${display_name}...${NC}"
+    echo -e "${CYAN}>> Downloading ${display_name}...${NC}"
     
     local url=$(curl -s "https://api.modrinth.com/v2/project/${slug}/version" | jq -r '[.[] | select(.loaders[] | contains("paper") or contains("spigot") or contains("bukkit"))][0].files[0].url')
     
@@ -67,28 +67,28 @@ install_modrinth_plugin() {
 
     if [ "$url" != "null" ] && [ -n "$url" ]; then
         curl -sL -o "$PLUGINS_DIR/${slug}.jar" "$url"
-        echo -e "${GREEN}>> ${display_name} با موفقیت نصب شد!${NC}"
+        echo -e "${GREEN}>> ${display_name} installed successfully!${NC}"
     else
-        echo -e "${RED}>> خطا در دانلود ${display_name}.${NC}"
+        echo -e "${RED}>> Failed to download ${display_name}.${NC}"
     fi
 }
 
-# گزینه 1: نصب کامل سرور
+# Option 1: Install Minecraft Server
 install_server() {
     show_banner
-    echo -e "${CYAN}>> در حال آپدیت سیستم و نصب Java 21...${NC}"
+    echo -e "${CYAN}>> Updating system and installing Java 21...${NC}"
     sudo apt update && sudo apt upgrade -y
     sudo apt install -y openjdk-21-jre-headless curl jq ufw
 
-    read -p "چقدر رم (به گیگ) اختصاص بدیم؟ (پیش‌فرض: 2): " RAM_GB
+    read -p "Enter RAM allocation in GB (default: 2): " RAM_GB
     RAM_GB=${RAM_GB:-2}
-    read -p "پورت سرور؟ (پیش‌فرض: 25565): " MC_PORT
+    read -p "Enter server port (default: 25565): " MC_PORT
     MC_PORT=${MC_PORT:-25565}
 
     mkdir -p "$SERVER_DIR" "$PLUGINS_DIR"
     cd "$SERVER_DIR"
 
-    echo -e "${CYAN}>> در حال دانلود آخرین نسخه PaperMC...${NC}"
+    echo -e "${CYAN}>> Downloading latest PaperMC...${NC}"
     LATEST_VERSION=$(curl -s https://api.papermc.io/v2/projects/paper | jq -r '.versions[-1]')
     LATEST_BUILD=$(curl -s https://api.papermc.io/v2/projects/paper/versions/${LATEST_VERSION} | jq -r '.builds[-1]')
     JAR_NAME="paper-${LATEST_VERSION}-${LATEST_BUILD}.jar"
@@ -108,9 +108,9 @@ EOF
 
     cat <<EOF > start.sh
 #!/bin/bash
-java -Xms${RAM_GB}G -Xmx${RAM_GB}G -XX:+UseG1GC -XX:+ParallelRefProcEn
+java -Xms${RAM_GB}G -Xmx${RAM_G
 
-abled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -jar server.jar --nogui
+B}G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -jar server.jar --nogui
 EOF
     chmod +x start.sh
 
@@ -140,28 +140,28 @@ EOF"
 
     SERVER_IP=$(curl -s ifconfig.me)
     echo -e "${GREEN}========================================================================${NC}"
-    echo -e "${GREEN}  سرور Tondarcraft با موفقیت نصب و روشن شد!${NC}"
-    echo -e "  آی‌پی سرور: ${YELLOW}${SERVER_IP}:${MC_PORT}${NC}"
-    echo -e "  نسخه بازی: ${YELLOW}${LATEST_VERSION}${NC} | حالت تی‌لانچر: فعال"
+    echo -e "${GREEN}  Tondarcraft server installed and started successfully!${NC}"
+    echo -e "  Server IP: ${YELLOW}${SERVER_IP}:${MC_PORT}${NC}"
+    echo -e "  Version:   ${YELLOW}${LATEST_VERSION}${NC} | Cracked Mode (TLauncher): Enabled"
     echo -e "${GREEN}========================================================================${NC}"
-    read -p "برای برگشت به منو Enter بزن..."
+    read -p "Press Enter to return to the main menu..."
 }
 
-# گزینه 2: منوی نصب پلاگین‌ها
+# Option 2: Plugins Menu
 plugins_menu() {
     while true; do
         show_banner
-        echo -e "${YELLOW}                  منوی نصب پلاگین‌ها (PaperMC)                  ${NC}"
+        echo -e "${YELLOW}                     Plugins Menu (PaperMC)                     ${NC}"
         echo "------------------------------------------------------------------------"
-        echo "  1) AuthMeReloaded   (امنیت و لاگین برای تی‌لانچر)"
-        echo "  2) EssentialsX      (دستورات پایه: home, tpa, spawn)"
-        echo "  3) ViaVersion       (ورود با نسخه‌های مختلف بازی)"
-        echo "  4) LuckPerms        (مدیریت رنک و دسترسی‌ها)"
-        echo "  5) SkinsRestorer    (نمایش اسکین روی تی‌لانچر)"
-        echo -e "  ${YELLOW}6) نصب پکیج پیشنهادی (همه 5 پلاگین بالا یک‌جا!)${NC}"
-        echo "  0) برگشت به منوی اصلی"
+        echo "  1) AuthMeReloaded   (Login security for cracked/TLauncher)"
+        echo "  2) EssentialsX      (Core commands: home, tpa, spawn)"
+        echo "  3) ViaVersion       (Join from different game versions)"
+        echo "  4) LuckPerms        (Ranks and permissions management)"
+        echo "  5) SkinsRestorer    (Show skins on cracked servers)"
+        echo -e "  ${YELLOW}6) Install Recommended Pack (All 5 plugins at once!)${NC}"
+        echo "  0) Back to Main Menu"
         echo "------------------------------------------------------------------------"
-        read -p "انتخاب کن: " p_choice
+        read -p "Select an option: " p_choice
 
         case $p_choice in
             1) ensure_paper && install_modrinth_plugin "authmereloaded" "AuthMeReloaded" && sudo systemctl restart $SERVICE_NAME ;;
@@ -177,39 +177,39 @@ plugins_menu() {
                     install_modrinth_plugin "luckperms" "LuckPerms"
                     install_modrinth_plugin "skinsrestorer" "SkinsRestorer"
                     sudo systemctl restart $SERVICE_NAME
-                    echo -e "${GREEN}>> پکیج پیشنهادی نصب و سرور ریستارت شد!${NC}"
+                    echo -e "${GREEN}>> Recommended pack installed and server restarted!${NC}"
                 fi
                 ;;
             0) break ;;
-            *) echo -e "${RED}گزینه نامعتبر!${NC}" ;;
+            *) echo -e "${RED}Invalid option!${NC}" ;;
         esac
-        read -p "برای ادامه Enter بزن..."
+        read -p "Press Enter to continue..."
     done
 }
 
-# منوی اصلی
+# Main Menu
 while true; do
     show_banner
-    echo "  1) نصب کامل سرور ماینکرفت (PaperMC + تنظیمات تی‌لانچر)"
-    echo "  2) نصب پلاگین‌ها (تکی یا پکیج پیشنهادی)"
-    echo "  3) دیدن کنسول زنده سرور (خروج با Ctrl+C)"
-    echo "  4) ریستارت کردن سرور"
-    echo "  5) خاموش کردن سرور"
-    echo "  6) روشن کردن سرور"
-    echo "  0) خروج"
+    echo "  1) Install Minecraft Server (PaperMC + Cracked Mode)"
+    echo "  2) Install Plugins (Single or Recommended Pack)"
+    echo "  3) View Live Server Console (Press Ctrl+C to exit)"
+    echo "  4) Restart Server"
+    echo "  5) Stop Server"
+    echo "  6) Start Server"
+    echo "  0) Exit"
     echo "------------------------------------------------------------------------"
-    read -p "یک گزینه را انتخاب کن: " choice
+    read -p "Select an option: " choice
 
     case $choice in
-        1) install_server ;;
+        1)
+
+install_server ;;
         2) plugins_menu ;;
         3) sudo journalctl -u $SERVICE_NAME -f ;;
-        4) sudo systemctl restart $
-
-SERVICE_NAME && echo -e "${GREEN}>> سرور ریستارت شد.${NC}" && sleep 2 ;;
-        5) sudo systemctl stop $SERVICE_NAME && echo -e "${YELLOW}>> سرور خاموش شد.${NC}" && sleep 2 ;;
-        6) sudo systemctl start $SERVICE_NAME && echo -e "${GREEN}>> سرور روشن شد.${NC}" && sleep 2 ;;
+        4) sudo systemctl restart $SERVICE_NAME && echo -e "${GREEN}>> Server restarted.${NC}" && sleep 2 ;;
+        5) sudo systemctl stop $SERVICE_NAME && echo -e "${YELLOW}>> Server stopped.${NC}" && sleep 2 ;;
+        6) sudo systemctl start $SERVICE_NAME && echo -e "${GREEN}>> Server started.${NC}" && sleep 2 ;;
         0) exit 0 ;;
-        *) echo -e "${RED}گزینه نامعتبر!${NC}" && sleep 1 ;;
+        *) echo -e "${RED}Invalid option!${NC}" && sleep 1 ;;
     esac
 done
