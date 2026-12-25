@@ -25,21 +25,21 @@
 
 <p align="center">
   <strong>منوی اصلی پنل</strong><br>
-  <img src="لینک-عکس-اول" alt="منوی اصلی Tondarcraft" width="680">
+  <img src="screenshots/main-menu.png" alt="منوی اصلی Tondarcraft" width="680">
 </p>
 
 <br>
 
 <p align="center">
   <strong>منوی پلاگین‌ها</strong><br>
-  <img src="لینک-عکس-دوم" alt="منوی پلاگین‌ها" width="680">
+  <img src="screenshots/plugins-menu.png" alt="منوی پلاگین‌ها" width="680">
 </p>
 
 <br>
 
 <p align="center">
   <strong>نصب کاستوم پلاگین</strong><br>
-  <img src="لینک-عکس-سوم" alt="نصب کاستوم پلاگین" width="680">
+  <img src="screenshots/custom-plugin.png" alt="نصب کاستوم پلاگین" width="680">
 </p>
 
 ---
