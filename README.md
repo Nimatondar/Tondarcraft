@@ -21,19 +21,20 @@
 
 ---
 
-#### 📸 تصاویر محیط پنل
+## 📸 تصاویر محیط پنل
 
 | منوی اصلی پنل | منوی پلاگین‌ها | نصب کاستوم پلاگین |
 | :---: | :---: | :---: |
-| ![منوی اصلی Tondarcraft](<img width="630" height="409" alt="Screenshot 2026-12-25 122328" src="https://github.com/user-attachments/assets/561d99e9-11ee-44ab-98a1-36cb90846abe" />) | ![منوی پلاگین‌ها](<img width="617" height="446" alt="Screenshot 2026-12-25 122721" src="https://github.com/user-attachments/assets/159cf42a-0cda-48c1-82fc-138f2790dbe7" />) | ![نصب کاستوم پلاگین](<img width="629" height="243" alt="Screenshot 2026-12-25 122818" src="https://github.com/user-attachments/assets/ec675dcc-c960-43b8-9330-37174a8311b7" />) |
+| ![منوی اصلی Tondarcraft](screenshots/main-menu.png) | ![منوی پلاگین‌ها](screenshots/plugins-menu.png) | ![نصب کاستوم پلاگین](screenshots/custom-plugin.png) |
 
 ---
+
 ## 🚀 نصب و اجرا (فقط با یک دستور)
 
 توی ترمینال اوبونتو، این دستور رو کپی و اجرا کن:
 
 ```bash
-curl -sSL [https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-panel.sh](https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-panel.sh) -o mc-panel.sh && chmod +x mc-panel.sh && ./mc-panel.sh
+curl -sSL https://raw.githubusercontent.com/Nimatondar/Tondarcraft/main/mc-panel.sh -o mc-panel.sh && chmod +x mc-panel.sh && ./mc-panel.sh
 ```
 
 ### 🔄 باز کردن دوباره پنل
