@@ -23,14 +23,24 @@
 
 ## 📸 تصاویر محیط پنل
 
-**منوی اصلی پنل**
-![منوی اصلی Tondarcraft](screenshots/main-menu.png)
+<p align="center">
+  <strong>منوی اصلی پنل</strong><br>
+  <img src="لینک-عکس-اول" alt="منوی اصلی Tondarcraft" width="680">
+</p>
 
-**منوی پلاگین‌ها**
-![منوی پلاگین‌ها](screenshots/plugins-menu.png)
+<br>
 
-**نصب کاستوم پلاگین**
-![نصب کاستوم پلاگین](screenshots/custom-plugin.png)
+<p align="center">
+  <strong>منوی پلاگین‌ها</strong><br>
+  <img src="لینک-عکس-دوم" alt="منوی پلاگین‌ها" width="680">
+</p>
+
+<br>
+
+<p align="center">
+  <strong>نصب کاستوم پلاگین</strong><br>
+  <img src="لینک-عکس-سوم" alt="نصب کاستوم پلاگین" width="680">
+</p>
 
 ---
 ## 🚀 نصب و اجرا (فقط با یک دستور)
