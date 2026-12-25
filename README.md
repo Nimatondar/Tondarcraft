@@ -20,13 +20,16 @@
   - **پکیج پیشنهادی** (نصب همه‌ی پلاگین‌ها با یک کلیک)
 
 ---
-
 ## 📸 تصاویر محیط پنل
 
-| منوی اصلی پنل | منوی پلاگین‌ها | نصب کاستوم پلاگین |
-| :---: | :---: | :---: |
-| ![منوی اصلی Tondarcraft](screenshots/main-menu.png) | ![منوی پلاگین‌ها](screenshots/plugins-menu.png) | ![نصب کاستوم پلاگین](screenshots/custom-plugin.png) |
+**منوی اصلی پنل**
+![منوی اصلی Tondarcraft](screenshots/main-menu.png)
 
+**منوی پلاگین‌ها**
+![منوی پلاگین‌ها](screenshots/plugins-menu.png)
+
+**نصب کاستوم پلاگین**
+![نصب کاستوم پلاگین](screenshots/custom-plugin.png)
 ---
 
 ## 🚀 نصب و اجرا (فقط با یک دستور)
